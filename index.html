@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahesh Thakare — Software Developer</title>
+<meta name="description" content="Portfolio of Mahesh Thakare, Information Technology Engineering student — Java, Web Development, Full-Stack Projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --panel:#141414;
+    --panel-alt:#1a1a1a;
+    --card:#1c1c1c;
+    --lime:#c6f53c;
+    --lime-dim:#7d942a;
+    --text:#ffffff;
+    --muted:#9a9a9a;
+    --muted-dim:#6c6c6c;
+    --border:#272727;
+    --sans:'Poppins', sans-serif;
+    --body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+  body{background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.6;}
+  a{color:inherit; text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--lime); outline-offset:3px;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 40px;}
+  ::selection{background:var(--lime); color:#0a0a0a;}
+  img{display:block; max-width:100%;}
+
+  /* dotted texture bg accent */
+  .dots{
+    position:absolute; inset:0; pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size:22px 22px;
+    mask-image:linear-gradient(180deg, black, transparent 70%);
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{position:sticky; top:0; z-index:30; background:rgba(10,10,10,0.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--border);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:22px 0;}
+  .brand{font-family:var(--sans); font-weight:800; font-size:22px;}
+  .brand .dot{color:var(--lime);}
+  nav.links{display:flex; align-items:center; gap:36px;}
+  nav.links a{font-size:14.5px; color:var(--muted); font-weight:500;}
+  nav.links a:hover{color:var(--text);}
+  .hire-btn{border:1px solid var(--lime); color:var(--lime); padding:9px 20px; border-radius:6px; font-size:13.5px; font-weight:600;}
+  .hire-btn:hover{background:var(--lime); color:#0a0a0a;}
+  .nav-menu-btn{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; overflow:hidden;}
+  .hero-inner{display:grid; grid-template-columns:0.85fr 1.15fr; min-height:560px;}
+  .hero-visual{
+    position:relative; background:linear-gradient(155deg,#1b1f14,#0a0a0a 60%);
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+    border-right:1px solid var(--border);
+  }
+  .avatar-block{
+    position:relative; z-index:2; width:220px; height:220px; border-radius:50%;
+    background:linear-gradient(160deg, var(--lime), #6f8a22);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--sans); font-weight:800; font-size:72px; color:#0a0a0a;
+    box-shadow:0 40px 90px -20px rgba(198,245,60,0.25);
+  }
+  .hero-visual .ring{position:absolute; border:1px solid var(--border); border-radius:50%;}
+  .ring.r1{width:320px; height:320px;}
+  .ring.r2{width:420px; height:420px; border-color:#1c1f16;}
+  .hero-content{
+    display:flex; flex-direction:column; justify-content:center;
+    padding:60px 60px 60px 56px;
+  }
+  .eyebrow{font-family:var(--sans); font-size:13px; color:var(--lime); letter-spacing:0.12em; text-transform:uppercase; font-weight:600; margin-bottom:18px;}
+  .hero-content h1{
+    font-family:var(--sans); font-weight:800; font-size:clamp(34px,5vw,58px); line-height:1.06; letter-spacing:-0.01em;
+  }
+  .hero-content h1 span{display:block;}
+  .hero-content h1 .stack{color:var(--muted);}
+  .hero-sub{margin-top:24px; color:var(--muted); font-size:16px; max-width:480px;}
+  .hero-actions{margin-top:34px; display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{font-family:var(--sans); font-size:14px; font-weight:600; padding:13px 26px; border-radius:6px; display:inline-flex; align-items:center; gap:8px; transition:all .15s ease;}
+  .btn.primary{background:var(--lime); color:#0a0a0a;}
+  .btn.primary:hover{background:#d8ff66;}
+  .btn.outline{border:1px solid var(--border); color:var(--text);}
+  .btn.outline:hover{border-color:var(--lime); color:var(--lime);}
+  .scroll-hint{margin-top:44px; font-size:12.5px; color:var(--muted-dim); letter-spacing:0.05em;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:90px 0;}
+  .row-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:38px;}
+  .row-head .label{font-family:var(--sans); font-size:13px; color:var(--muted); text-transform:none;}
+  .row-head .arrow{width:34px; height:34px; border:1px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:15px;}
+  .sec-title{font-family:var(--sans); font-weight:700; font-size:30px; margin-bottom:6px;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--panel); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+  .about-copy{font-size:19px; color:var(--muted); max-width:880px; line-height:1.7;}
+  .about-copy strong{color:var(--text); font-weight:600;}
+  .about-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:48px;}
+  .stat{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:26px 24px;}
+  .stat .n{font-family:var(--sans); font-weight:800; font-size:32px; color:var(--lime);}
+  .stat .l{margin-top:6px; font-size:13.5px; color:var(--muted);}
+
+  /* ---------- SKILLS & EDUCATION ---------- */
+  .two-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:start;}
+  .skill-cat{font-family:var(--sans); font-size:12.5px; color:var(--muted-dim); text-transform:uppercase; letter-spacing:0.08em; margin:22px 0 12px;}
+  .skill-cat:first-child{margin-top:0;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .tag{font-size:13.5px; font-weight:500; color:var(--text); background:var(--card); border:1px solid var(--border); border-radius:20px; padding:9px 16px;}
+  .edu-card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:28px 30px;}
+  .edu-card .yr{font-family:var(--sans); font-size:13px; color:var(--lime); font-weight:600; margin-bottom:12px;}
+  .edu-card h3{font-size:18px; font-weight:600; margin-bottom:8px;}
+  .edu-card .inst{color:var(--muted); font-size:14.5px; margin-bottom:14px;}
+  .edu-card .cgpa{font-size:13.5px; color:var(--muted-dim); border-top:1px solid var(--border); padding-top:14px;}
+
+  /* ---------- WORKS / PROJECTS ---------- */
+  .works-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  .work-card{border-radius:14px; overflow:hidden; border:1px solid var(--border); background:var(--card); transition:transform .2s ease, border-color .2s ease;}
+  .work-card:hover{transform:translateY(-4px); border-color:var(--lime-dim);}
+  .work-thumb{height:230px; position:relative; display:flex; align-items:flex-end; padding:20px; overflow:hidden;}
+  .work-thumb::after{content:""; position:absolute; inset:0; background:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.06), transparent 60%);}
+  .work-thumb .stack-tag{position:relative; z-index:2; font-size:11.5px; font-family:var(--sans); font-weight:600; color:#0a0a0a; background:var(--lime); padding:6px 12px; border-radius:20px;}
+  .thumb1{background:linear-gradient(150deg,#20301a,#0e140b);}
+  .thumb2{background:linear-gradient(150deg,#1a2530,#0b0f14);}
+  .thumb3{background:linear-gradient(150deg,#2a2010,#120e07);}
+  .work-info{padding:22px 24px 26px;}
+  .work-info h3{font-family:var(--sans); font-weight:600; font-size:18px; margin-bottom:6px;}
+  .work-info .type{font-size:13px; color:var(--muted); margin-bottom:14px;}
+  .work-info p{font-size:14px; color:var(--muted); margin-bottom:14px;}
+  .work-info .repo-link{font-size:13px; color:var(--lime); font-weight:500;}
+  .work-info .repo-link:hover{text-decoration:underline;}
+  .work-card.full{grid-column:1/-1;}
+  .work-card.full .work-thumb{height:180px;}
+
+  /* ---------- CERTIFICATIONS (blog-style grid) ---------- */
+  .cert-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .cert-card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px 22px;}
+  .cert-icon{width:40px; height:40px; border-radius:8px; background:var(--panel-alt); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--lime); font-weight:700; font-family:var(--sans); margin-bottom:18px;}
+  .cert-card h3{font-size:16px; font-weight:600; margin-bottom:6px;}
+  .cert-card .date{font-size:12.5px; color:var(--muted-dim); margin-bottom:10px;}
+  .cert-card p{font-size:13.5px; color:var(--muted);}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--border); padding:80px 0 40px;}
+  .footer-top{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:40px;}
+  .footer-name{font-family:var(--sans); font-weight:800; font-size:clamp(32px,5vw,52px); line-height:1.05;}
+  .footer-email{color:var(--lime); font-size:15px; margin-top:14px; display:inline-block;}
+  .footer-cols{display:flex; gap:64px; flex-wrap:wrap;}
+  .footer-col h4{font-size:13px; color:var(--muted-dim); font-weight:500; margin-bottom:16px;}
+  .footer-col a{display:block; font-size:14.5px; color:var(--muted); margin-bottom:12px;}
+  .footer-col a:hover{color:var(--lime);}
+  .footer-bottom{margin-top:60px; padding-top:24px; border-top:1px solid var(--border); text-align:center; font-size:12.5px; color:var(--muted-dim);}
+
+  @media (max-width:900px){
+    .wrap{padding:0 22px;}
+    nav.links{display:none;}
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-visual{padding:60px 0; min-height:320px;}
+    .hero-content{padding:44px 8px;}
+    .about-stats{grid-template-columns:1fr;}
+    .two-grid{grid-template-columns:1fr; gap:40px;}
+    .works-grid{grid-template-columns:1fr;}
+    .cert-grid{grid-template-columns:1fr;}
+    .footer-cols{gap:36px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">MT<span class="dot">.</span></div>
+    <nav class="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#works">Works</a>
+      <a href="#certs">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="hire-btn" href="mailto:themaheshthakare@gmail.com">Hire me</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-visual">
+        <div class="dots"></div>
+        <div class="ring r2"></div>
+        <div class="ring r1"></div>
+        <div class="avatar-block">MT</div>
+      </div>
+      <div class="hero-content">
+        <div class="eyebrow">Portfolio — 2026</div>
+        <h1>
+          <span>Full-Stack</span>
+          <span class="stack">Software Developer</span>
+        </h1>
+        <p class="hero-sub">Mahesh Thakare — Information Technology Engineering student building responsive web apps and problem-solving software with Java, JavaScript, and modern full-stack tools.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#works">View my work</a>
+          <a class="btn outline" href="mailto:themaheshthakare@gmail.com">Hire me</a>
+        </div>
+        <div class="scroll-hint">scroll to find more ↓</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="row-head">
+        <div class="label">About me</div>
+        <div class="arrow">→</div>
+      </div>
+      <p class="about-copy">I am passionate about turning ideas into working, well-structured software. <strong>Currently pursuing a B.Tech in Information Technology Engineering at PCCOE, Pune,</strong> I've built responsive web applications and full-stack platforms, and I'm always looking to sharpen my skills in Java, data structures, and modern web development.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="n">8.49</div><div class="l">CGPA out of 10.0</div></div>
+        <div class="stat"><div class="n">5★</div><div class="l">Java Proficiency — HackerRank</div></div>
+        <div class="stat"><div class="n">3</div><div class="l">Full projects shipped</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="row-head">
+        <div class="label">Skills &amp; Education</div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="two-grid">
+        <div>
+          <h2 class="sec-title" style="margin-bottom:18px;">Technical Skills</h2>
+          <div class="skill-cat">Programming Languages</div>
+          <div class="tag-row"><span class="tag">Java</span><span class="tag">JavaScript</span></div>
+          <div class="skill-cat">Web Technologies</div>
+          <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span></div>
+          <div class="skill-cat">Tools &amp; Platforms</div>
+          <div class="tag-row"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></div>
+          <div class="skill-cat">Core Concepts</div>
+          <div class="tag-row"><span class="tag">OOP</span><span class="tag">Data Structures</span><span class="tag">Problem Solving</span></div>
+        </div>
+        <div>
+          <h2 class="sec-title" style="margin-bottom:18px;">Education</h2>
+          <div class="edu-card">
+            <div class="yr">2024 — 2028</div>
+            <h3>B.Tech, Information Technology Engineering</h3>
+            <div class="inst">Pimpri Chinchwad College of Engineering (PCCOE), PCET</div>
+            <div class="cgpa">CGPA: 8.49 / 10.0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="row-head">
+        <div class="label">My works</div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="works-grid">
+
+        <div class="work-card">
+          <div class="work-thumb thumb1"><span class="stack-tag">HTML · CSS</span></div>
+          <div class="work-info">
+            <h3>TECH-BAZAAR</h3>
+            <div class="type">E-commerce Website</div>
+            <p>Responsive e-commerce-style site for electronic products with structured UI and responsive layouts.</p>
+            <a class="repo-link" href="https://github.com/MaheshThakare12/TECH-BAZAAR" target="_blank" rel="noopener">View repository ↗</a>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-thumb thumb3"><span class="stack-tag">Java</span></div>
+          <div class="work-info">
+            <h3>Exam Seating Arrangement Generator</h3>
+            <div class="type">Desktop Application</div>
+            <p>Automates exam seating with fair allocation logic to avoid conflicts and reduce manual scheduling.</p>
+            <a class="repo-link" href="https://github.com/MaheshThakare12/Exam-Seating-Arrangement-Generator" target="_blank" rel="noopener">View repository ↗</a>
+          </div>
+        </div>
+
+        <div class="work-card full">
+          <div class="work-thumb thumb2"><span class="stack-tag">React · Node · MySQL · FastAPI · Docker</span></div>
+          <div class="work-info">
+            <h3>CineVerse — Entertainment Recommendation Platform</h3>
+            <div class="type">Full-Stack Platform</div>
+            <p>Full-stack IMDb-style platform with a React frontend, Node/Express backend, MySQL (20 tables with stored procedures, triggers, views), and a Python FastAPI hybrid recommendation engine (SVD + TF-IDF). JWT auth with role-based access, containerized with Docker Compose.</p>
+            <a class="repo-link" href="https://github.com/MaheshThakare12/Cineverse" target="_blank" rel="noopener">View repository ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="wrap">
+      <div class="row-head">
+        <div class="label">Certifications &amp; achievements</div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-icon">GfG</div>
+          <h3>Problem Solving &amp; Programming</h3>
+          <div class="date">GeeksforGeeks · Aug 2025</div>
+          <p>Certified in core problem-solving techniques and programming fundamentals.</p>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">C</div>
+          <h3>C Programming</h3>
+          <div class="date">LetsUpgrade · Apr 2025</div>
+          <p>Completed structured coursework covering C programming fundamentals.</p>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">in</div>
+          <h3>Programming Foundations</h3>
+          <div class="date">LinkedIn Learning · Oct 2024</div>
+          <p>Foundational course covering core programming concepts and practices.</p>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">★</div>
+          <h3>5★ Java Proficiency</h3>
+          <div class="date">HackerRank</div>
+          <p>Achieved a 5-star rating for Java problem-solving proficiency.</p>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">GH</div>
+          <h3>Open-Source Contributor</h3>
+          <div class="date">GitHub</div>
+          <p>Active contributor to GitHub open-source projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-name">Mahesh<br>Thakare</div>
+        <a class="footer-email" href="mailto:themaheshthakare@gmail.com">themaheshthakare@gmail.com</a>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#works">Works</a>
+          <a href="#certs">Certifications</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Details</h4>
+          <a href="tel:9370795325">9370795325</a>
+          <a href="#">Pune, Maharashtra</a>
+        </div>
+        <div class="footer-col">
+          <h4>Social</h4>
+          <a href="https://github.com/MaheshThakare12" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Mahesh Thakare. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
